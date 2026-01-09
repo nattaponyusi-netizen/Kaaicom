@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าร้านค้า</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Prompt&display=swap');
+
+        /* CSS Base */
+        body {
+            margin: 0;
+            font-family: 'Prompt', sans-serif;
+            background: #f3f4f6;
+            color: #1f2937;
+        }
+
+        header {
+            background: #1e40af;
+            color: #fff;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        /* สไตล์สำหรับปุ่มตะกร้าสินค้าใน Header */
+        .cart-btn {
+            background: #facc15;
+            color: #1e40af;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: #fbbf24;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1e40af;
+        }
+
+        /* --- Grid Layout สำหรับสินค้า --- */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px; /* กำหนดความสูงคงที่ */
+            object-fit: cover; /* ครอบคลุมพื้นที่โดยไม่บิดเบี้ยว */
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            margin-bottom: 5px;
+            color: #1e40af;
+            font-size: 1.5rem;
+        }
+
+        .product-card .price {
+            font-size: 1.2rem;
+            color: #ef4444; /* สีแดงเน้นราคา */
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .product-card .description {
+            color: #4b5563;
+            margin-bottom: 15px;
+            flex-grow: 1; /* ทำให้การ์ดสูงเท่ากันแม้ข้อความต่างกัน */
+        }
+
+        .buy-btn {
+            background: #10b981; /* สีเขียวสำหรับการซื้อ */
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .buy-btn:hover {
+            background: #059669;
+        }
+
+        footer {
+            background: #1e40af;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #facc15;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">ร้านค้าออนไลน์</div>
+        <nav>
+            <a href="Home.html">หน้าหลัก</a>
+            <a href="Start.html" class="btn-primary" style="opacity: 0.8;">หน้าร้าน</a>
+            <a href="basket.html" class="cart-btn">ตะกร้าสินค้า 🛒</a>
+            <a href="checkout.html" class="btn-primary">ไปหน้าชำระเงิน</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>✨ สินค้ามาใหม่ประจำสัปดาห์</h1>
+        <div class="products">
+            
+            <div class="product-card">
+                <img src='https://i.postimg.cc/kGbys1C3/pd-02-xl.webp' border='0' alt='pd-02-xl'></a>
+                <h3>Smart Watch X1</h3>
+                <p class="description">นาฬิกาอัจฉริยะรุ่นใหม่ล่าสุด กันน้ำ กันฝุ่น ฟังก์ชันครบครัน</p>
+                <div class="price">฿1,850</div>
+                <button class="buy-btn" onclick="addToCart('Smart Watch X1', 1850, 'https://i.postimg.cc/kGbys1C3/pd-02-xl.webp')">ซื้อเลย</button>
+            </div>
+
+            <div class="product-card">
+                <img src='https://i.postimg.cc/prFBCGvv/Eaudio-P10Pro-siamsoundstore1.jpg' border='0' alt='Eaudio-P10Pro-siamsoundstore1'></a>
+                <h3>หูฟังไร้สาย Pro</h3>
+                <p class="description">เสียงคมชัด เบสแน่น ไมโครโฟนคุณภาพสูง ใช้งานได้นาน 24 ชั่วโมง</p>
+                <div class="price">฿990</div>
+                <button class="buy-btn" onclick="addToCart('หูฟังไร้สาย Pro', 990, 'https://i.postimg.cc/prFBCGvv/Eaudio-P10Pro-siamsoundstore1.jpg')">ซื้อเลย</button>
+            </div>
+
+            <div class="product-card">
+                <img src='https://i.postimg.cc/fy9vC2sN/wanbo-mini-99.jpg' border='0' alt='wanbo-mini-99'></a>
+                <h3>มินิโปรเจคเตอร์</h3>
+                <p class="description">ขนาดเล็กพกพาง่าย ความละเอียดสูง สร้างโรงหนังส่วนตัวได้ทุกที่</p>
+                <div class="price">฿4,200</div>
+                <button class="buy-btn" onclick="addToCart('มินิโปรเจคเตอร์', 4200, 'https://i.postimg.cc/fy9vC2sN/wanbo-mini-99.jpg')">ซื้อเลย</button>
+            </div>
+
+            <div class="product-card">
+                <img src='https://i.postimg.cc/MHQY5PSC/hyperx-pulsefire-surge-1-main.webp' border='0' alt='hyperx-pulsefire-surge-1-main'>
+                <h3>เมาส์เกมมิ่ง RGB</h3>
+                <p class="description">ตอบสนองเร็วพิเศษ DPI สูงสุด 16000 พร้อมไฟ RGB สวยงาม</p>
+                <div class="price">฿750</div>
+                <button class="buy-btn" onclick="addToCart('เมาส์เกมมิ่ง RGB', 750, 'https://i.postimg.cc/MHQY5PSC/hyperx-pulsefire-surge-1-main.webp')">ซื้อเลย</button>
+            </div>
+            
+        </div>
+    </div>
+    
+    <footer>
+        ติดต่อเรา: <a href="mailto:nattaponyusi@gmail.com">nattaponyusi@gmail.com</a> | เบอร์โทร: <a href="tel:0991341106">0991341106</a>
+    </footer>
+
+    <script>
+        function addToCart(productName, price, imageUrl) {
+            // ดึงข้อมูลตะกร้าสินค้าปัจจุบันจาก Local Storage (คีย์: 'cartItems')
+            let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+            // ตรวจสอบว่าสินค้ามีอยู่แล้วหรือไม่
+            const existingItem = cart.find(item => item.name === productName); 
+
+            if (existingItem) {
+                // ถ้ามีอยู่แล้ว: เพิ่มจำนวนขึ้น 1
+                existingItem.quantity += 1;
+            } else {
+                // ถ้ายังไม่มี: เพิ่มสินค้าใหม่เข้าไป
+                const newItem = {
+                    name: productName,
+                    price: price,
+                    quantity: 1,
+                    image: imageUrl // เพิ่ม URL รูปภาพ
+                };
+                cart.push(newItem);
+            }
+            
+            // บันทึกตะกร้าสินค้าที่อัปเดตแล้วกลับเข้าไปใน Local Storage
+            localStorage.setItem('cartItems', JSON.stringify(cart));
+
+            alert(`✅ คุณได้เพิ่ม "${productName}" ลงในตะกร้าสินค้าแล้ว!`);
+            window.location.href = 'basket.html'; // เปลี่ยนหน้าไปยังตะกร้าสินค้า
+        }
+    </script>
+</body>
+</html>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // 1. ตรวจสอบสถานะการเข้าสู่ระบบจาก localStorage
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+        // 2. ถ้ายังไม่ได้เข้าสู่ระบบ
+        if (!isLoggedIn) {
+            // แจ้งเตือนผู้ใช้ (ทางเลือก)
+            alert('คุณต้องเข้าสู่ระบบก่อนจึงจะเข้าถึงหน้านี้ได้!');
+            
+            // 3. เปลี่ยนเส้นทางไปยังหน้า Login
+            // ตรวจสอบให้แน่ใจว่า 'login.html' คือชื่อไฟล์หน้าล็อกอินของคุณ
+            window.location.href = 'login.html'; 
+        }
+        
+        // ถ้าเข้าสู่ระบบแล้ว (isLoggedIn เป็น true) โค้ดจะไม่ทำอะไร และหน้าจะถูกโหลดตามปกติ
+    });
+</script>
